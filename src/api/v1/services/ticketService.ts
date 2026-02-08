@@ -210,3 +210,26 @@ export function getUrgencyMessage(ticket: Ticket, urgencyScore: number): string 
   if (urgencyScore >= 40) return "Moderate urgency";
   return "Low urgency";
 }
+
+
+export function getTicketUrgencyById(
+  ticketId: number,
+  now: Date = new Date()
+): TicketUrgencyResponse | undefined {
+  const ticket: Ticket | undefined = getTicketById(ticketId);
+
+  if (!ticket) {
+    return undefined;
+  }
+
+  const ageDays: number = calculateTicketAgeDays(ticket.createdAt, now);
+  const urgencyScore: number = calculateUrgencyScore(ticket, now);
+  const urgencyMessage: string = getUrgencyMessage(ticket, urgencyScore);
+
+  return {
+    ...ticket,
+    ageDays,
+    urgencyScore,
+    urgencyMessage
+  };
+}
