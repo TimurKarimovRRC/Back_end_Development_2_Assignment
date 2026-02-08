@@ -21,3 +21,13 @@ function isValidPriority(value: unknown): value is TicketPriority {
 function isValidStatus(value: unknown): value is TicketStatus {
   return typeof value === "string" && allowedStatuses.includes(value as TicketStatus);
 }
+
+
+export function getAllTicketsController(request: Request, response: Response): void {
+  const ticketList = getAllTickets();
+
+  response.status(HTTP_STATUS.OK).json({
+    count: ticketList.length,
+    tickets: ticketList
+  });
+}
