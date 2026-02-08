@@ -170,3 +170,19 @@ export function deleteTicketById(ticketId: number): boolean {
   ticketStore.splice(index, 1);
   return true;
 }
+
+
+
+export function calculateTicketAgeDays(createdAtIso: string, now: Date = new Date()): number {
+  const createdAt: Date = new Date(createdAtIso);
+
+  if (Number.isNaN(createdAt.getTime())) {
+    return 0;
+  }
+
+  const millisecondsPerDay: number = 1000 * 60 * 60 * 24;
+  const ageMilliseconds: number = now.getTime() - createdAt.getTime();
+  const ageDays: number = Math.floor(ageMilliseconds / millisecondsPerDay);
+
+  return ageDays < 0 ? 0 : ageDays;
+}
