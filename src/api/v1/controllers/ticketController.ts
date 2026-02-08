@@ -69,3 +69,28 @@ export function getTicketUrgencyController(request: Request, response: Response)
   response.status(HTTP_STATUS.OK).json(urgencyResult);
 }
 
+export function createTicketController(request: Request, response: Response): void {
+  const title: unknown = request.body?.title;
+  const description: unknown = request.body?.description;
+  const priority: unknown = request.body?.priority;
+
+  if (!title) {
+    response.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Missing required field: title" });
+    return;
+  }
+
+  if (!description) {
+    response.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Missing required field: description" });
+    return;
+  }
+
+  if (!priority || !isValidPriority(priority)) {
+    response.status(HTTP_STATUS.BAD_REQUEST).json({
+      error: "Invalid priority. Must be one of: critical, high, medium, low"
+    });
+    return;
+  }
+
+  const createdTicket = createTicket(String(title), String(description), priority);
+  response.status(HTTP_STATUS.CREATED).json(createdTicket);
+}
