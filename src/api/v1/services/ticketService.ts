@@ -125,3 +125,19 @@ export function getAllTickets(): Ticket[] {
 export function getTicketById(ticketId: number): Ticket | undefined {
   return ticketStore.find((ticket: Ticket) => ticket.id === ticketId);
 }
+
+export function createTicket(title: string, description: string, priority: TicketPriority): Ticket {
+  const createdTicket: Ticket = {
+    id: nextTicketId,
+    title,
+    description,
+    priority,
+    status: "open",
+    createdAt: new Date().toISOString()
+  };
+
+  nextTicketId += 1;
+  ticketStore.push(createdTicket);
+
+  return createdTicket;
+}
