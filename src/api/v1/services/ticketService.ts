@@ -18,3 +18,10 @@ export interface TicketUrgencyResponse extends Ticket {
 }
 
 export const ageMulti: number = 2;
+
+const baseUrgencyByPriority: Record<TicketPriority, number> = {
+  critical: 50,
+  high: 30,
+  medium: 20,
+  low: 10
+};
