@@ -199,3 +199,14 @@ export function calculateUrgencyScore(ticket: Ticket, now: Date = new Date()): n
 
   return urgencyScore;
 }
+
+export function getUrgencyMessage(ticket: Ticket, urgencyScore: number): string {
+  if (ticket.status === "resolved") {
+    return "Resolved ticket";
+  }
+
+  if (urgencyScore >= 100) return "Immediate attention required";
+  if (urgencyScore >= 70) return "High urgency";
+  if (urgencyScore >= 40) return "Moderate urgency";
+  return "Low urgency";
+}
