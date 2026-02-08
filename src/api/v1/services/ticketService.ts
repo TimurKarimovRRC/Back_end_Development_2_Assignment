@@ -9,3 +9,10 @@ export interface Ticket {
   status: TicketStatus;
   createdAt: string;
 }
+
+
+export interface TicketUrgencyResponse extends Ticket {
+  ageDays: number;
+  urgencyScore: number;
+  urgencyMessage: string;
+}
