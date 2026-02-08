@@ -16,3 +16,5 @@ export interface TicketUrgencyResponse extends Ticket {
   urgencyScore: number;
   urgencyMessage: string;
 }
+
+export const ageMulti: number = 2;
