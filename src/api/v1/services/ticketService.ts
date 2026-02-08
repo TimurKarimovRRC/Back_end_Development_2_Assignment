@@ -104,7 +104,7 @@ let nextTicketId: number = 1;
 
 function resetTicketStore(): void {
   ticketStore = buildInitialTickets();
-
+``
   nextTicketId =
     ticketStore.reduce((maxId: number, ticket: Ticket) => {
       return Math.max(maxId, ticket.id);
@@ -122,3 +122,6 @@ export function getAllTickets(): Ticket[] {
   return ticketStore;
 }
 
+export function getTicketById(ticketId: number): Ticket | undefined {
+  return ticketStore.find((ticket: Ticket) => ticket.id === ticketId);
+}
