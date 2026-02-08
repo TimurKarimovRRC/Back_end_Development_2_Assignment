@@ -186,3 +186,16 @@ export function calculateTicketAgeDays(createdAtIso: string, now: Date = new Dat
 
   return ageDays < 0 ? 0 : ageDays;
 }
+
+
+export function calculateUrgencyScore(ticket: Ticket, now: Date = new Date()): number {
+  if (ticket.status === "resolved") {
+    return 0;
+  }
+
+  const baseScore: number = baseUrgencyByPriority[ticket.priority];
+  const ageDays: number = calculateTicketAgeDays(ticket.createdAt, now);
+  const urgencyScore: number = baseScore + ageDays * ageMulti;
+
+  return urgencyScore;
+}
