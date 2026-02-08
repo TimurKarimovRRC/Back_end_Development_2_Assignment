@@ -159,3 +159,14 @@ export function updateTicketById(
 
   return existingTicket;
 }
+
+export function deleteTicketById(ticketId: number): boolean {
+  const index: number = ticketStore.findIndex((ticket: Ticket) => ticket.id === ticketId);
+
+  if (index === -1) {
+    return false;
+  }
+
+  ticketStore.splice(index, 1);
+  return true;
+}
