@@ -129,7 +129,7 @@ export function getTicketById(ticketId: number): Ticket | undefined {
 export function createTicket(title: string, description: string, priority: TicketPriority): Ticket {
   const createdTicket: Ticket = {
     id: nextTicketId,
-    title,
+    title,  
     description,
     priority,
     status: "open",
@@ -140,4 +140,22 @@ export function createTicket(title: string, description: string, priority: Ticke
   ticketStore.push(createdTicket);
 
   return createdTicket;
+}
+
+export function updateTicketById(
+  ticketId: number,
+  updates: Partial<Omit<Ticket, "id" | "createdAt">>
+): Ticket | undefined {
+  const existingTicket: Ticket | undefined = getTicketById(ticketId);
+
+  if (!existingTicket) {
+    return undefined;
+  }
+
+  if (updates.title !== undefined) existingTicket.title = updates.title;
+  if (updates.description !== undefined) existingTicket.description = updates.description;
+  if (updates.priority !== undefined) existingTicket.priority = updates.priority as TicketPriority;
+  if (updates.status !== undefined) existingTicket.status = updates.status as TicketStatus;
+
+  return existingTicket;
 }
