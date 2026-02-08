@@ -97,3 +97,13 @@ function buildInitialTickets(): Ticket[] {
 
   return initialTickets;
 }
+
+
+let ticketStore: Ticket[] = buildInitialTickets();
+
+let nextTicketId: number = ticketStore.reduce((maxId: number, ticket: Ticket) => {
+  return Math.max(maxId, ticket.id);
+}, 0) + 1;
+
+
+
