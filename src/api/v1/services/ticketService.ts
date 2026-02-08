@@ -32,3 +32,68 @@ function isoDaysAgoAtTenUtc(daysAgo: number): string {
   date.setUTCHours(10, 0, 0, 0);
   return date.toISOString();
 }
+
+function buildInitialTickets(): Ticket[] {
+  const dayOffsets: number[] = [3, 2, 6, 5, 9, 6, 10];
+
+  const initialTickets: Ticket[] = [
+    {
+      id: 1,
+      title: "Update footer copyright year",
+      description: "Footer still shows 2024",
+      priority: "low",
+      status: "open",
+      createdAt: isoDaysAgoAtTenUtc(dayOffsets[0])
+    },
+    {
+      id: 2,
+      title: "Profile picture upload slow",
+      description: "Upload takes 30+ seconds",
+      priority: "medium",
+      status: "open",
+      createdAt: isoDaysAgoAtTenUtc(dayOffsets[1])
+    },
+    {
+      id: 3,
+      title: "Dashboard loading slowly",
+      description: "Dashboard takes 10+ seconds to load",
+      priority: "medium",
+      status: "open",
+      createdAt: isoDaysAgoAtTenUtc(dayOffsets[2])
+    },
+    {
+      id: 4,
+      title: "Password reset email delayed",
+      description: "Reset emails taking over 30 minutes",
+      priority: "high",
+      status: "open",
+      createdAt: isoDaysAgoAtTenUtc(dayOffsets[3])
+    },
+    {
+      id: 5,
+      title: "Export to PDF not working",
+      description: "PDF export fails silently",
+      priority: "high",
+      status: "open",
+      createdAt: isoDaysAgoAtTenUtc(dayOffsets[4])
+    },
+    {
+      id: 6,
+      title: "Login page not loading",
+      description: "Users report blank screen on login",
+      priority: "critical",
+      status: "open",
+      createdAt: isoDaysAgoAtTenUtc(dayOffsets[5])
+    },
+    {
+      id: 7,
+      title: "Dark mode toggle broken",
+      description: "Dark mode doesn't persist after refresh",
+      priority: "medium",
+      status: "resolved",
+      createdAt: isoDaysAgoAtTenUtc(dayOffsets[6])
+    }
+  ];
+
+  return initialTickets;
+}
