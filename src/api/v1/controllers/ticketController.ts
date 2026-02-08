@@ -51,3 +51,21 @@ export function getTicketByIdController(request: Request, response: Response): v
   response.status(HTTP_STATUS.OK).json(ticket);
 }
 
+export function getTicketUrgencyController(request: Request, response: Response): void {
+  const ticketId = Number(request.params.id);
+
+  if (Number.isNaN(ticketId)) {
+    response.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Ticket id must be a number." });
+    return;
+  }
+
+  const urgencyResult = getTicketUrgencyById(ticketId);
+
+  if (!urgencyResult) {
+    response.status(HTTP_STATUS.NOT_FOUND).json({ error: "Ticket not found" });
+    return;
+  }
+
+  response.status(HTTP_STATUS.OK).json(urgencyResult);
+}
+
