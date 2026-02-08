@@ -25,3 +25,10 @@ const baseUrgencyByPriority: Record<TicketPriority, number> = {
   medium: 20,
   low: 10
 };
+
+function isoDaysAgoAtTenUtc(daysAgo: number): string {
+  const date: Date = new Date();
+  date.setUTCDate(date.getUTCDate() - daysAgo);
+  date.setUTCHours(10, 0, 0, 0);
+  return date.toISOString();
+}
