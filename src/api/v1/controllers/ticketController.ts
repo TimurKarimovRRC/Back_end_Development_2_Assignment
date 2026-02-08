@@ -30,4 +30,24 @@ export function getAllTicketsController(request: Request, response: Response): v
     count: ticketList.length,
     tickets: ticketList
   });
+  
 }
+
+export function getTicketByIdController(request: Request, response: Response): void {
+  const ticketId = Number(request.params.id);
+
+  if (Number.isNaN(ticketId)) {
+    response.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Ticket id must be a number." });
+    return;
+  }
+
+  const ticket = getTicketById(ticketId);
+
+  if (!ticket) {
+    response.status(HTTP_STATUS.NOT_FOUND).json({ error: "Ticket not found" });
+    return;
+  }
+
+  response.status(HTTP_STATUS.OK).json(ticket);
+}
+
