@@ -99,17 +99,21 @@ function buildInitialTickets(): Ticket[] {
 }
 
 
-let ticketStore: Ticket[] = buildInitialTickets();
+let ticketStore: Ticket[] = [];
+let nextTicketId: number = 1;
 
-let nextTicketId: number = ticketStore.reduce((maxId: number, ticket: Ticket) => {
-  return Math.max(maxId, ticket.id);
-}, 0) + 1;
-
-export function resetTicketStoreForTesting(): void {
+function resetTicketStore(): void {
   ticketStore = buildInitialTickets();
 
-  nextTicketId = ticketStore.reduce((maxId: number, ticket: Ticket) => {
-    return Math.max(maxId, ticket.id);
-  }, 0) + 1;
+  nextTicketId =
+    ticketStore.reduce((maxId: number, ticket: Ticket) => {
+      return Math.max(maxId, ticket.id);
+    }, 0) + 1;
+}
+
+resetTicketStore();
+
+export function resetTicketStoreForTesting(): void {
+  resetTicketStore();
 }
 
