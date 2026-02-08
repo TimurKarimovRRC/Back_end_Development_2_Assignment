@@ -117,3 +117,8 @@ export function resetTicketStoreForTesting(): void {
   resetTicketStore();
 }
 
+
+export function getAllTickets(): Ticket[] {
+  return ticketStore;
+}
+
